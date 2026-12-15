@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le régime applicable et l'information de l'emprunteur</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.enc.ex{background:#F1F8F3;border-left-color:#2F7A4F}.enc.ex .t{color:#2F7A4F}
+.enc p,.situ p{margin:6px 0}.situ .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--vert);margin-bottom:6px}
+p.src,.src{font-size:13px;color:var(--gris-moyen)}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--prune-fonce);margin:26px 0 8px}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 8 <span>/</span> Connaissances du crédit et regroupement — Module 5</div><h1>Le régime applicable et l'information de l'emprunteur</h1><p class="sous">Fiche mémo — La garantie d'abord, le seuil ensuite — et ce que le régime change</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="J8_M5_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+
+<h2><span class="num">1 ·</span>Le siège de la matière</h2>
+<table><thead><tr><th>Texte</th><th>Contenu</th></tr></thead><tbody>
+<tr><td><b>Art. L. 314-10 à L. 314-14</b></td><td>Section « Regroupements de crédits », au chapitre des <b>dispositions communes</b> au crédit à la consommation et au crédit immobilier — <i>l'opération est à cheval sur les deux régimes</i></td></tr>
+<tr><td><b>Art. R. 314-18 à R. 314-21</b></td><td>Partie réglementaire — décret n° 2016-884 du 29 juin 2016, modifié par le décret n° 2018-229 du 30 mars 2018</td></tr>
+</tbody></table>
+<h2><span class="num">2 ·</span>Le régime : l'ordre des questions</h2>
+<div class="enc al"><span class="t">① LA RÈGLE QUI PRIME — ART. L. 314-12</span><p>Toute opération <b>garantie par une hypothèque</b>, une sûreté comparable sur un bien à usage d'habitation ou un droit lié à un tel bien relève du <b>régime du crédit immobilier, QUEL QUE SOIT SON OBJET</b>. Même si elle ne porte que sur des crédits à la consommation : <b>le seuil ne s'applique pas</b>.</p></div>
+<div class="enc"><span class="t">② SINON SEULEMENT, LE SEUIL — ART. L. 314-11 ET R. 314-18</span><p>La part des <b>crédits immobiliers</b> rachetés dans le <b>montant total de l'opération</b> : <b>60 % atteints → régime du crédit immobilier</b> · en deçà → régime du crédit à la consommation. Sans aucun crédit immobilier : régime de la consommation (art. L. 314-10).</p></div>
+<div class="enc ci"><span class="t">ATTENTION AU CALCUL</span><p>Le montant des crédits immobiliers inclut <b>tous les coûts</b> de leur remboursement — intérêts, commissions, taxes, pénalités, indemnités, frais — <b>pour autant qu'ils figurent dans le montant total de l'opération</b>. Ce n'est <b>pas</b> le capital restant dû nu.</p></div>
+<h2><span class="num">3 ·</span>Ce que le régime change pour l'emprunteur</h2>
+<table><thead><tr><th>Point</th><th>Régime de la consommation</th><th>Régime du crédit immobilier</th></tr></thead><tbody>
+<tr><td><b>Délai</b></td><td><b>Rétractation de 14 jours</b> calendaires (art. L. 312-19)</td><td><b>Réflexion de 10 jours</b> : acceptation au 11e jour au plus tôt (art. L. 313-34)</td></tr>
+<tr><td><b>Paiements</b></td><td>Opération <b>mixte</b> restée sous le seuil : <b>aucun paiement pendant 7 jours</b> à compter de l'acceptation (art. L. 314-11-1)</td><td>Offre maintenue <b>au moins 30 jours</b></td></tr>
+<tr><td><b>Usure</b></td><td>Catégorie des crédits à la consommation</td><td>Catégorie du crédit immobilier</td></tr>
+<tr><td><b>Plafond</b></td><td>Le plafond de 100 000 € du crédit à la consommation <b>ne s'applique pas</b> au regroupement (art. L. 312-4, 3°)</td><td>—</td></tr>
+</tbody></table>
+<div class="enc ex"><span class="t">LA RÉFORME DU 20 NOVEMBRE 2026</span><p>Le délai de sept jours sans paiement a <b>disparu du régime général</b> du crédit à la consommation (art. L. 312-25 n'interdit plus que les paiements <b>avant</b> l'acceptation). Il <b>subsiste pour le regroupement</b> : « Pour les opérations relevant de l'article L. 314-10 et soumises au chapitre II en application de l'article L. 314-11 » (art. L. 314-11-1, ord. n° 2025-880, art. 31). Les contrats signés avant le 20 novembre 2026 restent régis par l'ancien texte.</p></div>
+<h2><span class="num">4 ·</span>Le document d'information</h2>
+<table><thead><tr><th>Point</th><th>Contenu</th></tr></thead><tbody>
+<tr><td><b>Comment</b></td><td>Établi <b>après dialogue avec l'emprunteur</b> (art. R. 314-19), sur <b>support durable</b>, transmis au plus tard <b>en même temps que l'offre</b></td></tr>
+<tr><td><b>Premier avertissement</b></td><td>L'emprunteur doit <b>continuer à payer</b> les mensualités des crédits dont le regroupement est envisagé (art. R. 314-20)</td></tr>
+<tr><td><b>Sur quoi il s'établit</b></td><td>Les <b>pièces</b> des prêteurs initiaux ; à défaut, l'emprunteur est invité à les demander à ses créanciers</td></tr>
+<tr><td><b>Si les pièces manquent</b></td><td>Éléments <b>déclaratifs</b>, à signaler <b>de manière claire et lisible</b> sur le document (art. R. 314-21)</td></tr>
+<tr><td><b>Sa nature</b></td><td>Un document de <b>comparaison</b> avant / après — pas un document de vente</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">JURISPRUDENCE</span><p>Le non-respect des modalités d'information propres au regroupement <b>n'entraîne pas la déchéance du droit aux intérêts</b> (Cass. 1re civ., 9 janvier 2019, n° 17-20.565). L'obligation n'en est pas facultative : la responsabilité peut être engagée sur d'autres fondements.</p></div>
+<p class="src"><b>Sources vérifiées le 15 décembre 2026.</b> Code de la consommation, art. L. 312-4, L. 312-19, L. 312-25, L. 313-34, L. 314-10 à L. 314-14 (dont L. 314-11-1, créé par l'ordonnance n° 2025-880 du 3 septembre 2025, en vigueur le 20 novembre 2026), L. 341-15, R. 314-18 à R. 314-21. Cass. 1re civ., 9 janvier 2019, n° 17-20.565. <i>Exemples et montants de démonstration fictifs.</i></p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
